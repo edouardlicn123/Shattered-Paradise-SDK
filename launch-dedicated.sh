@@ -46,6 +46,13 @@ if command -v mono >/dev/null 2>&1 && [ "$(grep -c .NETCoreApp,Version= ${ENGINE
 	RUNTIME_LAUNCHER="mono --debug"
 else
 	RUNTIME_LAUNCHER="dotnet"
+
+	# The engine targets net6.0, which is out of support. Allow a newer installed
+	# runtime (e.g. net8.0) to run it instead of failing with a missing-framework error.
+	if [ -z "${DOTNET_ROLL_FORWARD}" ]; then
+		DOTNET_ROLL_FORWARD="LatestMajor"
+		export DOTNET_ROLL_FORWARD
+	fi
 fi
 
 NAME="${Name:-"Dedicated Server"}"
