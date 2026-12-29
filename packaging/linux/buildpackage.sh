@@ -88,11 +88,19 @@ fi
 
 # Add native libraries
 echo "Downloading appimagetool"
-if command -v curl >/dev/null 2>&1; then
-	curl -s -L -O https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage || exit 3
-else
-	wget -cq https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage || exit 3
+APPIMAGETOOL_URL=https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage
+APPIMAGETOOL_CACHE="${HOME}/.cache/openra-sdk/appimagetool-x86_64.AppImage"
+mkdir -p "$(dirname "${APPIMAGETOOL_CACHE}")"
+APPIMAGETOOL_MIN_SIZE=5000000
+APPIMAGETOOL_CACHED_SIZE=$(stat -c %s "${APPIMAGETOOL_CACHE}" 2>/dev/null || echo 0)
+if [ "${APPIMAGETOOL_CACHED_SIZE}" -lt "${APPIMAGETOOL_MIN_SIZE}" ]; then
+	if command -v curl >/dev/null 2>&1; then
+		curl -s -L --retry 5 --retry-delay 3 --retry-all-errors -o "${APPIMAGETOOL_CACHE}" "${APPIMAGETOOL_URL}" || exit 3
+	else
+		wget -cq -O "${APPIMAGETOOL_CACHE}" "${APPIMAGETOOL_URL}" || exit 3
+	fi
 fi
+cp "${APPIMAGETOOL_CACHE}" appimagetool-x86_64.AppImage
 
 echo "Building AppImage"
 
