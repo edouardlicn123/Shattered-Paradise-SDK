@@ -1,6 +1,6 @@
 Metadata:
 	Title: mod-title
-	Version: playtest-20241231
+	Version: playtest-20261229
 	Website: http://www.moddb.com/mods/shattered-paradise
 	WebIcon32: https://raw.githubusercontent.com/ABrandau/Shattered-Paradise-SDK/bleed/packaging/artwork/icon_32x32.png
 	WindowTitle: mod-windowtitle
@@ -134,7 +134,7 @@ FileSystem: ContentInstallerFileSystem
 
 MapFolders:
 	sp|maps: System
-	~^SupportDir|maps/sp/playtest-20241231: User
+	~^SupportDir|maps/sp/playtest-20261229: User
 
 Rules:
 	sp|rules/environment/world.yaml
